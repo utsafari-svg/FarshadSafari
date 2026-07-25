@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>داشبورد شاپرک ۱۴۰۴</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090f;--s1:#0d1524;--s2:#111d2e;--s3:#162338;--bd:#1a2d47;--bd2:#22395e;
+  --blue:#3b82f6;--ind:#818cf8;--em:#34d399;--am:#fbbf24;--ro:#fb7185;--cy:#22d3ee;--vi:#a78bfa;
+  --t1:#f0f4ff;--t2:#94a3b8;--t3:#445577;
+}
+body{font-family:'Vazirmatn','Tahoma',sans-serif;background:var(--bg);color:var(--t1);direction:rtl;min-height:100vh;font-size:14px}
+
+/* ─ HEADER ─ */
+header{background:linear-gradient(160deg,#0c1a35,#07090f 55%);border-bottom:1px solid var(--bd);padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;backdrop-filter:blur(16px)}
+.hb{display:flex;align-items:center;gap:14px}
+.hlogo{width:42px;height:42px;border-radius:11px;flex-shrink:0;background:linear-gradient(135deg,#3b82f6,#818cf8);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:#fff;box-shadow:0 0 24px rgba(99,102,241,.5)}
+.htitle{font-size:16px;font-weight:700;color:var(--t1)}.hsub{font-size:11px;color:var(--t3);margin-top:2px}
+.hmeta{display:flex;gap:8px;align-items:center}
+.pill{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid}
+.pill-b{color:var(--blue);border-color:rgba(59,130,246,.35);background:rgba(59,130,246,.1)}
+.pill-g{color:var(--em);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.08);font-size:11px}
+
+/* ─ NAV ─ */
+nav{background:var(--s1);border-bottom:1px solid var(--bd);padding:0 32px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.tab{background:none;border:none;cursor:pointer;color:var(--t3);padding:13px 16px;font-family:inherit;font-size:13px;font-weight:500;border-bottom:2px solid transparent;transition:all .18s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.tab:hover{color:var(--t2)}.tab.on{color:var(--blue);border-bottom-color:var(--blue);background:rgba(59,130,246,.06)}
+
+/* ─ LAYOUT ─ */
+main{padding:24px 32px;max-width:1800px;margin:0 auto}
+.panel{display:none}.panel.on{display:block}
+
+/* ─ KPI GRIDS ─ */
+.krow{display:grid;gap:14px;margin-bottom:20px}
+.k5{grid-template-columns:repeat(5,1fr)}.k6{grid-template-columns:repeat(6,1fr)}.k3{grid-template-columns:repeat(3,1fr)}.k4{grid-template-columns:repeat(4,1fr)}
+.kpi{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden}
+.kpi::after{content:'';position:absolute;top:-20px;left:-20px;width:80px;height:80px;border-radius:50%;opacity:.06;pointer-events:none}
+.kpi.bl::after{background:var(--blue)}.kpi.em::after{background:var(--em)}.kpi.am::after{background:var(--am)}.kpi.in::after{background:var(--ind)}.kpi.ro::after{background:var(--ro)}.kpi.cy::after{background:var(--cy)}
+.kpi-top{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.kdot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.klbl{font-size:10px;color:var(--t3);letter-spacing:.5px;text-transform:uppercase}
+.kval{font-size:20px;font-weight:900;line-height:1;margin-bottom:4px;letter-spacing:-.5px}
+.ksub{font-size:10.5px;color:var(--t2)}.ktrend{font-size:10px;margin-top:4px}
+.up{color:var(--em)}.dn{color:var(--ro)}.nu{color:var(--t3)}
+
+/* ─ CARDS ─ */
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:20px 22px}
+.card-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.ctitle{font-size:13.5px;font-weight:700;color:var(--t1)}.csub{font-size:11px;color:var(--t3);margin-top:3px}
+
+/* ─ GRID LAYOUTS ─ */
+.mb{margin-bottom:16px}
+.g1{display:grid;grid-template-columns:1fr;gap:16px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.gtwin{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ─ LEGEND ─ */
+.leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.li{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--t2)}
+.ld{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.unit-lbl{text-align:center;font-size:11px;color:var(--t3);margin-top:6px}
+
+/* ─ CHANNEL SECTION HEADERS ─ */
+.sec-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+.sec-icon{font-size:20px}.sec-title{font-size:15px;font-weight:800;color:var(--t1)}.sec-badge{font-size:11px;color:var(--t3);margin-top:1px}
+.sec-divider{border:none;border-top:1px solid var(--bd);margin:24px 0 20px}
+
+/* ─ TABLES ─ */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--s3);color:var(--t3);padding:8px 12px;text-align:right;font-weight:500;font-size:11px;border-bottom:1px solid var(--bd)}
+td{padding:9px 12px;border-bottom:1px solid rgba(26,45,71,.5);color:var(--t2)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(59,130,246,.035);color:var(--t1)}
+.ltr{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.bold{color:var(--t1);font-weight:700}
+.bl-pill{background:rgba(59,130,246,.15);color:var(--blue);padding:2px 7px;border-radius:8px;font-size:10px;font-weight:700}
+.tot-row td{background:var(--s3);color:var(--t1);font-weight:700;border-top:1px solid var(--bd2)}
+
+/* ─ BAR LISTS ─ */
+.brl{display:flex;flex-direction:column;gap:6px}
+.br{display:grid;grid-template-columns:130px 1fr 80px;align-items:center;gap:8px}
+.br-n{font-size:11.5px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-bg{height:5px;background:var(--s3);border-radius:3px;overflow:hidden}
+.br-f{height:100%;border-radius:3px;transition:width .9s ease}
+.br-v{font-size:10.5px;color:var(--t3);direction:ltr;text-align:left}
+
+/* ─ DONUTS ─ */
+.dring{position:relative}
+.dcen{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:90px}
+.dcv{font-size:14px;font-weight:900;color:var(--t1);line-height:1.2}.dcl{font-size:9px;color:var(--t3);margin-top:2px}
+
+/* ─ CHANNEL FILTER BUTTONS ─ */
+.ch-btns{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.cbtn{background:var(--s3);border:1px solid var(--bd);border-radius:8px;color:var(--t2);padding:7px 16px;font-family:inherit;font-size:12.5px;font-weight:500;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:6px}
+.cbtn:hover{border-color:var(--bd2);color:var(--t1)}
+.cbtn.sel-bl{background:rgba(59,130,246,.15);border-color:rgba(59,130,246,.4);color:var(--blue);font-weight:700}
+.cbtn.sel-em{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.35);color:var(--em);font-weight:700}
+.cbtn.sel-am{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.35);color:var(--am);font-weight:700}
+
+/* ─ STAT ROW ─ */
+.sr{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(26,45,71,.4);font-size:12.5px}
+.sr:last-child{border-bottom:none}.sl{color:var(--t2)}.sv{color:var(--t1);font-weight:600;direction:ltr}
+
+/* ─ SCROLLBAR ─ */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--s1)}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px}
+
+/* ─ RESPONSIVE ─ */
+@media(max-width:1400px){.k6{grid-template-columns:repeat(3,1fr)}.k5{grid-template-columns:repeat(3,1fr)}.k4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.gtwin{grid-template-columns:1fr}}
+@media(max-width:900px){main{padding:14px 16px}header{padding:0 16px}nav{padding:0 14px}.k6,.k5,.k4,.k3,.g2,.g3,.gtwin{grid-template-columns:1fr}.k4,.k3{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.k4,.k3{grid-template-columns:1fr}.br{grid-template-columns:90px 1fr 65px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hb">
+    <img src="data:image/png;base64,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" style="width:56px;height:42px;object-fit:contain;border-radius:8px;background:#fff;padding:2px;flex-shrink:0;box-shadow:0 2px 12px rgba(13,61,34,.4)" alt="Mehrkom Logo">
+    <div>
+      <div class="htitle">داشبورد شبکه پرداخت کارتی شاپرک</div>
+      <div class="hsub">گزارش عملکرد سالانه — بانک مرکزی جمهوری اسلامی ایران · ۱۴۰۴</div>
+    </div>
+  </div>
+  <div class="hmeta">
+    <div class="pill pill-g">۳۱ استان · ۸ شیت</div>
+    <div class="pill pill-b">سال ۱۴۰۴</div>
+  </div>
+</header>
+
+<nav>
+  <button class="tab on" onclick="go('ov',this)">📊 نمای کلی</button>
+  <button class="tab" onclick="go('ch',this)">📡 کانال‌های پرداخت</button>
+  <button class="tab" onclick="go('rg',this)">🗺️ تحلیل استانی</button>
+  <button class="tab" onclick="go('tr',this)">🖥️ پایانه‌ها</button>
+  <button class="tab" onclick="go('bm',this)">🏦 بانک مهر ایران</button>
+</nav>
+
+<main>
+
+<!-- ════════════════════════ TAB 1: OVERVIEW ════════════════════════ -->
+<div id="p-ov" class="panel on">
+
+  <!-- KPI row 1: totals -->
+  <div class="krow k5 mb">
+    <div class="kpi bl">
+      <div class="kpi-top"><span class="kdot" style="background:var(--blue)"></span><span class="klbl">کل تراکنش سالانه</span></div>
+      <div class="kval" style="color:var(--blue)">۵۲٫۷ میلیارد</div>
+      <div class="ksub">۵۲,۷۳۹,۱۸۰,۶۷۴ تراکنش</div>
+      <div class="ktrend up">↑ پرتراکنش: اردیبهشت (۴٫۶۶B)</div>
+    </div>
+    <div class="kpi em">
+      <div class="kpi-top"><span class="kdot" style="background:var(--em)"></span><span class="klbl">مجموع مبالغ سالانه</span></div>
+      <div class="kval" style="color:var(--em)">۲۵,۰۵۲ همت</div>
+      <div class="ksub">هزار میلیارد تومان — کل کشور</div>
+      <div class="ktrend up">↑ بیشترین ماه: بهمن (۲,۷۱۰ همت)</div>
+    </div>
+    <div class="kpi am">
+      <div class="kpi-top"><span class="kdot" style="background:var(--am)"></span><span class="klbl">میانگین ماهانه تراکنش</span></div>
+      <div class="kval" style="color:var(--am)">۴٫۳۹ میلیارد</div>
+      <div class="ksub">تراکنش در هر ماه</div>
+      <div class="ktrend dn">↓ کمترین ماه: دی (۴٫۰۷ B)</div>
+    </div>
+    <div class="kpi in">
+      <div class="kpi-top"><span class="kdot" style="background:var(--ind)"></span><span class="klbl">سهم POS از تعداد</span></div>
+      <div class="kval" style="color:var(--ind)">%۸۶٫۰</div>
+      <div class="ksub">۴۵٫۴ از ۵۲٫۷ میلیارد تراکنش</div>
+      <div class="ktrend nu">تعداد تراکنش پایانه فروش</div>
+    </div>
+    <div class="kpi cy">
+      <div class="kpi-top"><span class="kdot" style="background:var(--cy)"></span><span class="klbl">سهم POS از مبالغ</span></div>
+      <div class="kval" style="color:var(--cy)">%۷۶٫۷</div>
+      <div class="ksub">۱۹,۲۱۵ از ۲۵,۰۵۲ همت</div>
+      <div class="ktrend nu">مبالغ تراکنش پایانه فروش</div>
+    </div>
+  </div>
+
+  <!-- KPI row 2: channel breakdown -->
+  <div style="font-size:11px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">تفکیک کانال‌های پرداخت — تعداد · مبلغ · میانگین هر تراکنش</div>
+  <div class="krow k6 mb" style="gap:10px">
+    <div class="kpi bl" style="border-top:2px solid var(--blue)">
+      <div class="kpi-top"><span class="kdot" style="background:var(--blue)"></span><span class="klbl">POS — تعداد</span></div>
+      <div class="kval" style="color:var(--blue);font-size:18px">۴۵٫۴ میلیارد</div>
+      <div class="ksub">%۸۶ از کل تراکنش‌ها</div>
+    </div>
+    <div class="kpi bl" style="border-top:2px solid var(--blue)">
+      <div class="kpi-top"><span class="kdot" style="background:var(--blue)"></span><span class="klbl">POS — مبلغ و میانگین</span></div>
+      <div class="kval" style="color:var(--blue);font-size:17px">۱۹,۲۱۵ همت</div>
+      <div class="ksub">%۷۶٫۷ از کل مبالغ</div>
+      <div class="ktrend nu">میانگین هر تراکنش: ۴۲۳ هزار تومان</div>
+    </div>
+    <div class="kpi em" style="border-top:2px solid var(--em)">
+      <div class="kpi-top"><span class="kdot" style="background:var(--em)"></span><span class="klbl">موبایل — تعداد</span></div>
+      <div class="kval" style="color:var(--em);font-size:18px">۱٫۰۳ میلیارد</div>
+      <div class="ksub">%۲٫۰ از کل تراکنش‌ها</div>
+    </div>
+    <div class="kpi em" style="border-top:2px solid var(--em)">
+      <div class="kpi-top"><span class="kdot" style="background:var(--em)"></span><span class="klbl">موبایل — مبلغ و میانگین</span></div>
+      <div class="kval" style="color:var(--em);font-size:17px">۲۸٫۹ همت</div>
+      <div class="ksub">%۰٫۱ از کل مبالغ</div>
+      <div class="ktrend nu">میانگین هر تراکنش: ۲۸ هزار تومان</div>
+    </div>
+    <div class="kpi am" style="border-top:2px solid var(--am)">
+      <div class="kpi-top"><span class="kdot" style="background:var(--am)"></span><span class="klbl">اینترنت — تعداد</span></div>
+      <div class="kval" style="color:var(--am);font-size:18px">۳٫۰۳ میلیارد</div>
+      <div class="ksub">%۵٫۷ از کل تراکنش‌ها</div>
+    </div>
+    <div class="kpi am" style="border-top:2px solid var(--am)">
+      <div class="kpi-top"><span class="kdot" style="background:var(--am)"></span><span class="klbl">اینترنت — مبلغ و میانگین</span></div>
+      <div class="kval" style="color:var(--am);font-size:17px">۵,۸۰۹ همت</div>
+      <div class="ksub">%۲۳٫۲ از کل مبالغ</div>
+      <div class="ktrend nu">میانگین هر تراکنش: ۱,۹۱۷ هزار تومان</div>
+    </div>
+  </div>
+
+  <!-- Trend charts -->
+  <div class="gtwin mb">
+    <div class="card">
+      <div class="card-hd"><div>
+        <div class="ctitle">روند ماهانه تعداد تراکنش — مقیاس خطی</div>
+        <div class="csub">تهران · سایر · کل کشور</div>
+      </div></div>
+      <div style="position:relative;height:260px"><canvas id="c-linear"></canvas></div>
+      <div class="unit-lbl">میلیارد عدد</div>
+      <div class="leg">
+        <div class="li"><span class="ld" style="background:var(--blue)"></span>کل کشور</div>
+        <div class="li"><span class="ld" style="background:var(--ind)"></span>تهران</div>
+        <div class="li"><span class="ld" style="background:var(--ro)"></span>سایر</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div>
+        <div class="ctitle">روند ماهانه تعداد تراکنش — مقیاس لگاریتمی</div>
+        <div class="csub">واگرایی بهمن→اسفند: تهران↓ سایر↑</div>
+      </div></div>
+      <div style="position:relative;height:260px"><canvas id="c-log"></canvas></div>
+      <div class="unit-lbl">میلیارد عدد</div>
+      <div class="leg">
+        <div class="li"><span class="ld" style="background:var(--blue)"></span>کل کشور</div>
+        <div class="li"><span class="ld" style="background:var(--ind)"></span>تهران</div>
+        <div class="li"><span class="ld" style="background:var(--ro)"></span>سایر</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd"><div>
+        <div class="ctitle">مبالغ ماهانه — تهران و سایر</div>
+        <div class="csub">واحد: همت (هزار میلیارد تومان)</div>
+      </div></div>
+      <div style="position:relative;height:240px"><canvas id="c-amt-ov"></canvas></div>
+      <div class="unit-lbl">همت</div>
+      <div class="leg">
+        <div class="li"><span class="ld" style="background:var(--ind)"></span>تهران</div>
+        <div class="li"><span class="ld" style="background:var(--ro)"></span>سایر</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div>
+        <div class="ctitle">خلاصه عملکرد ماهانه</div>
+        <div class="csub">تعداد (میلیارد عدد) · مبلغ (همت) · سهم تهران</div>
+      </div></div>
+      <div style="overflow-x:auto"><table id="t-summary"></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ TAB 2: CHANNELS ════════════════════════ -->
+<div id="p-ch" class="panel">
+
+  <!-- ── POS ── -->
+  <div class="sec-hd">
+    <span class="sec-icon">📟</span>
+    <div><div class="sec-title">پایانه فروش — POS</div><div class="sec-badge">۴۵٫۴ میلیارد تراکنش · ۱۹,۲۱۵ همت · میانگین ۴۲۳ هزار تومان</div></div>
+  </div>
+  <div class="krow k3 mb">
+    <div class="kpi bl">
+      <div class="kpi-top"><span class="kdot" style="background:var(--blue)"></span><span class="klbl">تعداد سالانه</span></div>
+      <div class="kval" style="color:var(--blue)">۴۵٫۴ میلیارد</div>
+      <div class="ksub">%۸۶ از کل تراکنش‌های کشور</div>
+    </div>
+    <div class="kpi bl">
+      <div class="kpi-top"><span class="kdot" style="background:var(--blue)"></span><span class="klbl">مبالغ سالانه</span></div>
+      <div class="kval" style="color:var(--blue)">۱۹,۲۱۵ همت</div>
+      <div class="ksub">%۷۶٫۷ از کل مبالغ کشور</div>
+    </div>
+    <div class="kpi bl">
+      <div class="kpi-top"><span class="kdot" style="background:var(--blue)"></span><span class="klbl">میانگین هر تراکنش</span></div>
+      <div class="kval" style="color:var(--blue)">۴۲۳ هزار تومان</div>
+      <div class="ksub">روند صعودی از ۳۲۰ تا ۵۸۳ هزار تومان</div>
+      <div class="ktrend up">↑ رشد ۸۲٪ در طول سال</div>
+    </div>
+  </div>
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd"><div><div class="ctitle">تعداد ماهانه — POS</div><div class="csub">کل کشور</div></div></div>
+      <div style="position:relative;height:200px"><canvas id="c-pos-cnt"></canvas></div>
+      <div class="unit-lbl">میلیارد عدد</div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div><div class="ctitle">مبالغ و میانگین هر تراکنش — POS</div><div class="csub">همت (ستون) · هزار تومان (خط)</div></div></div>
+      <div style="position:relative;height:200px"><canvas id="c-pos-amt"></canvas></div>
+      <div class="leg">
+        <div class="li"><span class="ld" style="background:var(--blue)"></span>مبلغ (همت)</div>
+        <div class="li"><span class="ld" style="background:var(--ro)"></span>میانگین (هزار تومان)</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sec-divider">
+
+  <!-- ── موبایل ── -->
+  <div class="sec-hd">
+    <span class="sec-icon">📱</span>
+    <div><div class="sec-title">موبایل</div><div class="sec-badge">۱٫۰۳ میلیارد تراکنش · ۲۸٫۹ همت · میانگین ۲۸ هزار تومان</div></div>
+  </div>
+  <div class="krow k3 mb">
+    <div class="kpi em">
+      <div class="kpi-top"><span class="kdot" style="background:var(--em)"></span><span class="klbl">تعداد سالانه</span></div>
+      <div class="kval" style="color:var(--em)">۱٫۰۳ میلیارد</div>
+      <div class="ksub">%۲ از کل تراکنش‌های کشور</div>
+    </div>
+    <div class="kpi em">
+      <div class="kpi-top"><span class="kdot" style="background:var(--em)"></span><span class="klbl">مبالغ سالانه</span></div>
+      <div class="kval" style="color:var(--em)">۲۸٫۹ همت</div>
+      <div class="ksub">%۰٫۱ از کل مبالغ کشور</div>
+    </div>
+    <div class="kpi em">
+      <div class="kpi-top"><span class="kdot" style="background:var(--em)"></span><span class="klbl">میانگین هر تراکنش</span></div>
+      <div class="kval" style="color:var(--em)">۲۸ هزار تومان</div>
+      <div class="ksub">اکثراً شارژ و پرداخت قبض</div>
+      <div class="ktrend up">↑ رشد از ۲۴٫۶ تا ۳۷٫۶ هزار تومان</div>
+    </div>
+  </div>
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd"><div><div class="ctitle">تعداد ماهانه — موبایل</div><div class="csub">کل کشور</div></div></div>
+      <div style="position:relative;height:200px"><canvas id="c-mob-cnt"></canvas></div>
+      <div class="unit-lbl">میلیون عدد</div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div><div class="ctitle">مبالغ و میانگین هر تراکنش — موبایل</div><div class="csub">همت (ستون) · هزار تومان (خط)</div></div></div>
+      <div style="position:relative;height:200px"><canvas id="c-mob-amt"></canvas></div>
+      <div class="leg">
+        <div class="li"><span class="ld" style="background:var(--em)"></span>مبلغ (همت)</div>
+        <div class="li"><span class="ld" style="background:var(--ro)"></span>میانگین (هزار تومان)</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sec-divider">
+
+  <!-- ── اینترنت ── -->
+  <div class="sec-hd">
+    <span class="sec-icon">🌐</span>
+    <div><div class="sec-title">اینترنت</div><div class="sec-badge">۳٫۰۳ میلیارد تراکنش · ۵,۸۰۹ همت · میانگین ۱,۹۱۷ هزار تومان</div></div>
+  </div>
+  <div class="krow k3 mb">
+    <div class="kpi am">
+      <div class="kpi-top"><span class="kdot" style="background:var(--am)"></span><span class="klbl">تعداد سالانه</span></div>
+      <div class="kval" style="color:var(--am)">۳٫۰۳ میلیارد</div>
+      <div class="ksub">%۵٫۷ از کل تراکنش‌های کشور</div>
+    </div>
+    <div class="kpi am">
+      <div class="kpi-top"><span class="kdot" style="background:var(--am)"></span><span class="klbl">مبالغ سالانه</span></div>
+      <div class="kval" style="color:var(--am)">۵,۸۰۹ همت</div>
+      <div class="ksub">%۲۳٫۲ از کل مبالغ کشور</div>
+    </div>
+    <div class="kpi am">
+      <div class="kpi-top"><span class="kdot" style="background:var(--am)"></span><span class="klbl">میانگین هر تراکنش</span></div>
+      <div class="kval" style="color:var(--am)">۱,۹۱۷ هزار تومان</div>
+      <div class="ksub">بالاترین ارزش تراکنش بین کانال‌ها</div>
+      <div class="ktrend up">↑ رشد از ۱,۱۲۸ تا ۲,۶۵۱ هزار تومان</div>
+    </div>
+  </div>
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd"><div><div class="ctitle">تعداد ماهانه — اینترنت</div><div class="csub">کل کشور</div></div></div>
+      <div style="position:relative;height:200px"><canvas id="c-int-cnt"></canvas></div>
+      <div class="unit-lbl">میلیون عدد</div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div><div class="ctitle">مبالغ و میانگین هر تراکنش — اینترنت</div><div class="csub">همت (ستون) · هزار تومان (خط)</div></div></div>
+      <div style="position:relative;height:200px"><canvas id="c-int-amt"></canvas></div>
+      <div class="leg">
+        <div class="li"><span class="ld" style="background:var(--am)"></span>مبلغ (همت)</div>
+        <div class="li"><span class="ld" style="background:var(--ro)"></span>میانگین (هزار تومان)</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sec-divider">
+
+  <!-- ── تهران: سهم کانال ── -->
+  <div class="sec-hd"><span class="sec-icon">🏙️</span><div><div class="sec-title">تهران — سهم کانال‌ها</div><div class="sec-badge">تفکیک تعدادی و مبلغی</div></div></div>
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd"><div><div class="ctitle">تهران — سهم تعدادی کانال‌ها</div><div class="csub">از کل ۱۲٫۲ میلیارد تراکنش تهران</div></div></div>
+      <div class="dring" style="height:230px"><canvas id="c-teh-cnt"></canvas>
+        <div class="dcen"><div class="dcv">۱۲٫۲ میلیارد</div><div class="dcl">کل تهران</div></div>
+      </div>
+      <div class="leg" style="justify-content:center">
+        <div class="li"><span class="ld" style="background:var(--blue)"></span>POS ۶۸٫۵٪</div>
+        <div class="li"><span class="ld" style="background:var(--am)"></span>اینترنت ۲۳٪</div>
+        <div class="li"><span class="ld" style="background:var(--em)"></span>موبایل ۵٫۳٪</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div><div class="ctitle">تهران — سهم مبلغی کانال‌ها</div><div class="csub">از کل ۹,۵۶۶ همت مبالغ تهران</div></div></div>
+      <div class="dring" style="height:230px"><canvas id="c-teh-amt"></canvas>
+        <div class="dcen"><div class="dcv">۹,۵۶۶ همت</div><div class="dcl">کل تهران</div></div>
+      </div>
+      <div class="leg" style="justify-content:center">
+        <div class="li"><span class="ld" style="background:var(--blue)"></span>POS ۴۵٫۴٪</div>
+        <div class="li"><span class="ld" style="background:var(--am)"></span>اینترنت ۵۴٫۴٪</div>
+        <div class="li"><span class="ld" style="background:var(--em)"></span>موبایل ۰٫۲٪</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sec-divider">
+
+  <!-- ── جزئیات زیرانواع با فیلتر ── -->
+  <div class="card mb">
+    <div class="card-hd"><div>
+      <div class="ctitle">جزئیات زیرانواع تراکنش تهران — ماهانه</div>
+      <div class="csub">انتخاب کانال برای مشاهده تفکیک زیرانواع</div>
+    </div></div>
+    <div class="ch-btns">
+      <button class="cbtn sel-bl" onclick="selChan('pos',this)">📟 پایانه فروش (POS)</button>
+      <button class="cbtn" onclick="selChan('mob',this)">📱 موبایل</button>
+      <button class="cbtn" onclick="selChan('int',this)">🌐 اینترنت</button>
+    </div>
+    <div id="det-pos"><table id="t-det-pos"></table></div>
+    <div id="det-mob" style="display:none"><table id="t-det-mob"></table></div>
+    <div id="det-int" style="display:none"><table id="t-det-int"></table></div>
+  </div>
+
+</div>
+
+
+<!-- ════════════════════════ TAB 3: REGIONAL ════════════════════════ -->
+<div id="p-rg" class="panel">
+  <div class="krow k4 mb">
+    <div class="kpi in"><div class="kpi-top"><span class="kdot" style="background:var(--ind)"></span><span class="klbl">سهم تهران از تعداد</span></div><div class="kval" style="color:var(--ind)">%۲۳٫۱</div><div class="ksub">۱۲٫۲ از ۵۲٫۷ میلیارد</div></div>
+    <div class="kpi ro"><div class="kpi-top"><span class="kdot" style="background:var(--ro)"></span><span class="klbl">سهم تهران از مبالغ</span></div><div class="kval" style="color:var(--ro)">%۳۸٫۱</div><div class="ksub">۹,۵۶۶ از ۲۵,۰۵۲ همت</div></div>
+    <div class="kpi am"><div class="kpi-top"><span class="kdot" style="background:var(--am)"></span><span class="klbl">استان برتر (غیر تهران)</span></div><div class="kval" style="color:var(--am);font-size:17px">خراسان رضوی</div><div class="ksub">۳٫۹۵ میلیارد تراکنش</div></div>
+    <div class="kpi em"><div class="kpi-top"><span class="kdot" style="background:var(--em)"></span><span class="klbl">تعداد استان‌ها</span></div><div class="kval" style="color:var(--em)">۳۱</div><div class="ksub">پوشش کامل کشور</div></div>
+  </div>
+
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd"><div><div class="ctitle">مقایسه ماهانه — تهران و سایر</div><div class="csub">تعداد تراکنش</div></div></div>
+      <div style="position:relative;height:280px"><canvas id="c-rg1"></canvas></div>
+      <div class="unit-lbl">میلیارد عدد</div>
+      <div class="leg"><div class="li"><span class="ld" style="background:var(--ind)"></span>تهران</div><div class="li"><span class="ld" style="background:var(--ro)"></span>سایر</div></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div><div class="ctitle">سهم تهران از مبالغ ماهانه</div><div class="csub">درصد از کل کشور — اسفند افت قابل توجه دارد</div></div></div>
+      <div style="position:relative;height:280px"><canvas id="c-rg2"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Anomaly alert box -->
+  <div style="background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.25);border-radius:12px;padding:14px 18px;margin-bottom:16px;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+    <div style="font-size:13px;font-weight:700;color:var(--am);white-space:nowrap;padding-top:1px">⚠ آنومالی‌های استانی</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;flex:1">
+      <div style="background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:6px 12px;font-size:11.5px">
+        <span style="color:var(--blue);font-weight:700">تهران</span>
+        <span style="color:var(--t2);margin-right:6px">حجم تراکنش ۵× میانگین کشور — سهم اینترنت از مبالغ (۵۴٪) از POS پیشی گرفته</span>
+      </div>
+      <div style="background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.3);border-radius:8px;padding:6px 12px;font-size:11.5px">
+        <span style="color:var(--ro);font-weight:700">هرمزگان</span>
+        <span style="color:var(--t2);margin-right:6px">سهم موبایل ۲۲٪ کل تراکنش — بیش از ۱۰× میانگین سایر استان‌ها</span>
+      </div>
+      <div style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:6px 12px;font-size:11.5px">
+        <span style="color:var(--am);font-weight:700">زنجان</span>
+        <span style="color:var(--t2);margin-right:6px">سهم اینترنت ۳۳٪ کل تراکنش — ناهنجار برای استان متوسط</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd"><div><div class="ctitle">رتبه‌بندی استان‌ها — تعداد تراکنش</div><div class="csub">۳۱ استان · سالانه · ۱۰ استان برتر هایلایت شده</div></div></div>
+      <div id="prov-tx" class="brl" style="max-height:560px;overflow-y:auto;padding-left:4px"></div>
+      <div class="unit-lbl" style="margin-top:10px">میلیارد عدد</div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div><div class="ctitle">رتبه‌بندی استان‌ها — مبالغ سالانه</div><div class="csub">۳۱ استان · همت (هزار میلیارد تومان) · ۱۰ استان برتر هایلایت شده</div></div></div>
+      <div id="prov-amt" class="brl" style="max-height:560px;overflow-y:auto;padding-left:4px"></div>
+      <div class="unit-lbl" style="margin-top:10px">همت (هزار میلیارد تومان)</div>
+    </div>
+  </div>
+
+  <!-- 10 province chart with channel filter -->
+  <div class="card mb">
+    <div class="card-hd">
+      <div><div class="ctitle">۱۰ استان برتر — تراکنش سالانه</div><div class="csub">انتخاب کانال برای مقایسه مستقل</div></div>
+    </div>
+    <div class="ch-btns">
+      <button class="cbtn sel-bl" onclick="selProv('pos',this)">📟 پایانه فروش (POS)</button>
+      <button class="cbtn" onclick="selProv('mob',this)">📱 موبایل</button>
+      <button class="cbtn" onclick="selProv('int',this)">🌐 اینترنت</button>
+    </div>
+    <div id="prov-chart-pos" style="position:relative;height:300px"><canvas id="c-prov-pos"></canvas></div>
+    <div id="prov-chart-mob" style="position:relative;height:300px;display:none"><canvas id="c-prov-mob"></canvas></div>
+    <div id="prov-chart-int" style="position:relative;height:300px;display:none"><canvas id="c-prov-int"></canvas></div>
+  </div>
+</div>
+
+<!-- ════════════════════════ TAB 4: TERMINALS ════════════════════════ -->
+<div id="p-tr" class="panel">
+  <div class="krow k4 mb">
+    <div class="kpi bl"><div class="kpi-top"><span class="kdot" style="background:var(--blue)"></span><span class="klbl">POS بیشترین (اردیبهشت)</span></div><div class="kval" style="color:var(--blue)">۸,۹۳۱,۴۹۷</div><div class="ksub">بیشترین پایانه در طول سال</div></div>
+    <div class="kpi am"><div class="kpi-top"><span class="kdot" style="background:var(--am)"></span><span class="klbl">اینترنت بیشترین (دی)</span></div><div class="kval" style="color:var(--am)">۱۲۳,۲۹۹</div><div class="ksub">بیشترین پایانه اینترنتی</div></div>
+    <div class="kpi em"><div class="kpi-top"><span class="kdot" style="background:var(--em)"></span><span class="klbl">رشد پایانه اینترنتی</span></div><div class="kval" style="color:var(--em)">%۳۹٫۳</div><div class="ksub">از ۸۸K (فروردین) به ۱۲۳K (دی)</div></div>
+    <div class="kpi in"><div class="kpi-top"><span class="kdot" style="background:var(--ind)"></span><span class="klbl">سهم تهران از POS (اسفند)</span></div><div class="kval" style="color:var(--ind)">%۱۴٫۸</div><div class="ksub">۱,۳۰۰,۳۶۶ از ۸,۷۶۲,۰۵۳</div></div>
+  </div>
+
+  <div class="card mb"><div class="card-hd"><div>
+    <div class="ctitle">پایانه‌های فروش به تفکیک استان — اسفند ۱۴۰۴</div>
+    <div class="csub">واحد: هزار پایانه — مرتب‌شده از بیشترین به کمترین</div>
+  </div></div>
+    <div style="position:relative;height:420px"><canvas id="c-tp3"></canvas></div>
+    <div class="unit-lbl">هزار پایانه</div>
+  </div>
+  <!-- Province terminal ranking with filter -->
+  <div class="card mb">
+    <div class="card-hd"><div>
+      <div class="ctitle">رتبه‌بندی استانی — تعداد تراکنش به تفکیک کانال</div>
+      <div class="csub">هر کانال جداگانه · فیلتر بر اساس کانال · مرتب از بیشترین به کمترین</div>
+    </div></div>
+    <div class="ch-btns">
+      <button class="cbtn sel-bl" onclick="selTermChan('pos',this)">📟 پایانه فروش (POS)</button>
+      <button class="cbtn" onclick="selTermChan('int',this)">🌐 اینترنت</button>
+      <button class="cbtn" onclick="selTermChan('mob',this)">📱 موبایل</button>
+    </div>
+    <div style="overflow-x:auto"><table id="t-term-rank"></table></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════ TAB 5: BANK MEHR ════════════════════════ -->
+<div id="p-bm" class="panel">
+
+  <!-- Header -->
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;padding:18px 22px;background:var(--s1);border:1px solid rgba(13,110,58,.4);border-radius:14px">
+    <div style="width:52px;height:52px;border-radius:11px;background:linear-gradient(135deg,#0d6e3a,#1a8c4e);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 4px 16px rgba(13,110,58,.4)">🏦</div>
+    <div>
+      <div style="font-size:17px;font-weight:800;color:var(--t1)">بانک قرض‌الحسنه مهر ایران</div>
+      <div style="font-size:11.5px;color:var(--t3);margin-top:3px">عملکرد در شبکه پرداخت شاپرک — خرداد ۱۴۰۵</div>
+    </div>
+    <div style="margin-right:auto;display:flex;gap:8px;flex-wrap:wrap">
+      <div style="background:rgba(13,110,58,.12);border:1px solid rgba(13,110,58,.3);color:#34d399;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600">رتبه ۱۹ پذیرنده</div>
+      <div style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);color:var(--blue);padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600">رتبه ۵ گردش مالی</div>
+      <div style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:var(--am);padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600">رتبه ۱۰ صادرکننده کارت</div>
+    </div>
+  </div>
+
+  <!-- KPI Row 1: سهم از شبکه -->
+  <div style="font-size:11px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">سهم از شبکه شاپرک — به عنوان پذیرنده</div>
+  <div class="krow" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
+    <div class="kpi bl">
+      <div class="kpi-top"><span class="kdot" style="background:var(--blue)"></span><span class="klbl">سهم POS — تعداد</span></div>
+      <div class="kval" style="color:var(--blue)">%۱۰٫۹</div>
+      <div class="ksub">از کل تراکنش‌های کارتخوان شبکه</div>
+    </div>
+    <div class="kpi em">
+      <div class="kpi-top"><span class="kdot" style="background:var(--em)"></span><span class="klbl">سهم POS — مبلغ</span></div>
+      <div class="kval" style="color:var(--em)">%۸٫۶۶</div>
+      <div class="ksub">از کل مبالغ کارتخوان شبکه</div>
+    </div>
+    <div class="kpi am">
+      <div class="kpi-top"><span class="kdot" style="background:var(--am)"></span><span class="klbl">سهم USSD — تعداد</span></div>
+      <div class="kval" style="color:var(--am)">%۷٫۰۳</div>
+      <div class="ksub">از کل تراکنش‌های دستوری شبکه</div>
+    </div>
+    <div class="kpi in">
+      <div class="kpi-top"><span class="kdot" style="background:var(--ind)"></span><span class="klbl">سهم اینترنت — تعداد</span></div>
+      <div class="kval" style="color:var(--ind)">%۰٫۹۵</div>
+      <div class="ksub">از کل تراکنش‌های اینترنتی شبکه</div>
+    </div>
+  </div>
+
+  <!-- KPI Row 2: ترکیب داخلی -->
+  <div style="font-size:11px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">ترکیب داخلی تراکنش‌های بانک مهر</div>
+  <div class="krow" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
+    <div class="kpi bl">
+      <div class="kpi-top"><span class="kdot" style="background:var(--blue)"></span><span class="klbl">سهم POS از تراکنش‌ها</span></div>
+      <div class="kval" style="color:var(--blue)">%۹۸٫۰۷</div>
+      <div class="ksub">از کل تعداد تراکنش‌های پذیرفته‌شده</div>
+    </div>
+    <div class="kpi em">
+      <div class="kpi-top"><span class="kdot" style="background:var(--em)"></span><span class="klbl">سهم POS از مبلغ</span></div>
+      <div class="kval" style="color:var(--em)">%۹۸٫۰۶</div>
+      <div class="ksub">از کل مبالغ تراکنش‌های پذیرفته‌شده</div>
+    </div>
+    <div class="kpi am">
+      <div class="kpi-top"><span class="kdot" style="background:var(--am)"></span><span class="klbl">سهم USSD از تراکنش‌ها</span></div>
+      <div class="kval" style="color:var(--am)">%۱٫۲۹</div>
+      <div class="ksub">کدهای دستوری داخل بانک</div>
+    </div>
+    <div class="kpi in">
+      <div class="kpi-top"><span class="kdot" style="background:var(--ind)"></span><span class="klbl">سهم اینترنت از تراکنش‌ها</span></div>
+      <div class="kval" style="color:var(--ind)">%۰٫۶۲</div>
+      <div class="ksub">ابزار اینترنتی داخل بانک</div>
+    </div>
+  </div>
+
+  <!-- Charts Row 1: سهم کانال‌ها -->
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd"><div>
+        <div class="ctitle">سهم بانک مهر از کانال‌های شبکه — تعداد</div>
+        <div class="csub">درصد از هر کانال در کل شبکه شاپرک</div>
+      </div></div>
+      <div class="dring" style="height:230px"><canvas id="c-bm-cnt"></canvas>
+        <div class="dcen"><div class="dcv" style="font-size:13px">سهم بانک مهر</div><div class="dcl">از کانال‌ها</div></div>
+      </div>
+      <div class="leg" style="justify-content:center">
+        <div class="li"><span class="ld" style="background:var(--blue)"></span>POS ۱۰٫۹٪</div>
+        <div class="li"><span class="ld" style="background:var(--am)"></span>USSD ۷٫۰٪</div>
+        <div class="li"><span class="ld" style="background:var(--ind)"></span>اینترنت ۰٫۹۵٪</div>
+        <div class="li"><span class="ld" style="background:var(--em)"></span>موبایل ۰٫۱۱٪</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div>
+        <div class="ctitle">ترکیب داخلی تراکنش‌های بانک مهر</div>
+        <div class="csub">سهم هر کانال از کل تراکنش‌های خود بانک</div>
+      </div></div>
+      <div class="dring" style="height:230px"><canvas id="c-bm-mix"></canvas>
+        <div class="dcen"><div class="dcv" style="font-size:13px">ترکیب</div><div class="dcl">داخلی</div></div>
+      </div>
+      <div class="leg" style="justify-content:center">
+        <div class="li"><span class="ld" style="background:var(--blue)"></span>POS ۹۸٫۰۷٪</div>
+        <div class="li"><span class="ld" style="background:var(--am)"></span>USSD ۱٫۲۹٪</div>
+        <div class="li"><span class="ld" style="background:var(--ind)"></span>اینترنت ۰٫۶۲٪</div>
+        <div class="li"><span class="ld" style="background:var(--em)"></span>موبایل ۰٫۰۱٪</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Row 2: صادر vs پذیرش + کارت -->
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd"><div>
+        <div class="ctitle">موقعیت بانک مهر — صادرکننده در برابر پذیرنده</div>
+        <div class="csub">سهم از کل تراکنش‌های شبکه</div>
+      </div></div>
+      <div style="position:relative;height:220px"><canvas id="c-bm-role"></canvas></div>
+      <div class="leg">
+        <div class="li"><span class="ld" style="background:var(--blue)"></span>پذیرش (تعداد ۱۰٫۰۴٪)</div>
+        <div class="li"><span class="ld" style="background:var(--ind)"></span>صدور (تعداد ۶٫۱۳٪)</div>
+        <div class="li"><span class="ld" style="background:var(--em)"></span>پذیرش (مبلغ ۶٫۹۰٪)</div>
+        <div class="li"><span class="ld" style="background:var(--am)"></span>صدور (مبلغ ۷٫۷۵٪)</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div>
+        <div class="ctitle">ترکیب کارت‌های بانک مهر</div>
+        <div class="csub">سهم هر نوع کارت از تراکنش‌های خود بانک</div>
+      </div></div>
+      <div class="dring" style="height:200px"><canvas id="c-bm-card"></canvas>
+        <div class="dcen"><div class="dcv" style="font-size:13px">نوع کارت</div><div class="dcl">بانک مهر</div></div>
+      </div>
+      <div class="leg" style="justify-content:center">
+        <div class="li"><span class="ld" style="background:var(--blue)"></span>برداشت ۹۳٫۲۳٪</div>
+        <div class="li"><span class="ld" style="background:var(--am)"></span>هدیه/بن ۵٫۳۹٪</div>
+        <div class="li"><span class="ld" style="background:var(--ind)"></span>اعتباری ۱٫۳۹٪</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- گردش مالی و مقایسه -->
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd"><div>
+        <div class="ctitle">گردش مالی شاپرکی بانک مهر</div>
+        <div class="csub">خرداد ۱۴۰۵ — رتبه ۵ام در شبکه</div>
+      </div></div>
+      <div style="position:relative;height:240px"><canvas id="c-bm-turnover"></canvas></div>
+      <div class="unit-lbl">همت (هزار میلیارد تومان)</div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div>
+        <div class="ctitle">بینش‌های کلیدی بانک مهر</div>
+        <div class="csub">تحلیل موقعیت در شبکه شاپرک</div>
+      </div></div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding-top:4px">
+        <div style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);border-radius:10px;padding:12px 14px">
+          <div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:4px">📟 پذیرنده‌محور قوی</div>
+          <div style="font-size:11.5px;color:var(--t2)">سهم پذیرندگی (۱۰٫۹٪) نزدیک به ۲ برابر سهم صادرکنندگی کارت (۵٫۱۶٪) است</div>
+        </div>
+        <div style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);border-radius:10px;padding:12px 14px">
+          <div style="font-size:12px;font-weight:700;color:var(--em);margin-bottom:4px">💰 گردش مالی رتبه ۵</div>
+          <div style="font-size:11.5px;color:var(--t2)">۴۹۳٫۳ همت — تقریباً برابر بانک کشاورزی (۴۹۳٫۵ همت)</div>
+        </div>
+        <div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);border-radius:10px;padding:12px 14px">
+          <div style="font-size:12px;font-weight:700;color:var(--am);margin-bottom:4px">🏦 ماهیت قرض‌الحسنه</div>
+          <div style="font-size:11.5px;color:var(--t2)">کارت اعتباری فقط ۱٫۳۹٪ — برخلاف بانک‌های تجاری</div>
+        </div>
+        <div style="background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.2);border-radius:10px;padding:12px 14px">
+          <div style="font-size:12px;font-weight:700;color:var(--ro);margin-bottom:4px">⚖️ موازنه مبلغی</div>
+          <div style="font-size:11.5px;color:var(--t2)">مبلغ صادرشده ۲۸٫۵ همت بیشتر از پذیرفته‌شده — کارت‌داران در بانک‌های دیگر خرید می‌کنند</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</main>
+
+<script>
+const RAW={"tx": [{"m": "فروردین", "teh_mob": 58978442, "teh_pos": 618391482, "teh_pos_bal": 21887686, "teh_pos_bill": 8545476, "teh_int": 169104883, "teh_int_bal": 18744607, "teh_int_bill": 58863071, "oth_mob": 30855809, "oth_pos": 2969141282, "oth_int": 17853416, "teh_tot": 954518348, "oth_tot": 3231132169, "grand": 4185650517}, {"m": "اردیبهشت", "teh_mob": 60767824, "teh_pos": 787160178, "teh_pos_bal": 25488250, "teh_pos_bill": 9529732, "teh_int": 206719274, "teh_int_bal": 20874929, "teh_int_bill": 62133687, "oth_mob": 32002169, "oth_pos": 3213841623, "oth_int": 19759859, "teh_tot": 1172677333, "oth_tot": 3490914204, "grand": 4663591537}, {"m": "خرداد", "teh_mob": 55719849, "teh_pos": 689808135, "teh_pos_bal": 23271141, "teh_pos_bill": 8879213, "teh_int": 180286093, "teh_int_bal": 5085025, "teh_int_bill": 24064142, "oth_mob": 36683944, "oth_pos": 3196557276, "oth_int": 16867173, "teh_tot": 987116485, "oth_tot": 3522340768, "grand": 4509457253}, {"m": "تیر", "teh_mob": 51570390, "teh_pos": 640459677, "teh_pos_bal": 24218213, "teh_pos_bill": 8776847, "teh_int": 171962131, "teh_int_bal": 4699051, "teh_int_bill": 25093994, "oth_mob": 33752237, "oth_pos": 3071112014, "oth_int": 14777506, "teh_tot": 926784201, "oth_tot": 3396698822, "grand": 4323483023}, {"m": "مرداد", "teh_mob": 53066130, "teh_pos": 733820844, "teh_pos_bal": 23830681, "teh_pos_bill": 8502245, "teh_int": 201838631, "teh_int_bal": 4646964, "teh_int_bill": 24801142, "oth_mob": 35799323, "oth_pos": 3111419533, "oth_int": 17325949, "teh_tot": 1050515560, "oth_tot": 3427915167, "grand": 4478430727}, {"m": "شهریور", "teh_mob": 52823260, "teh_pos": 744167602, "teh_pos_bal": 24484574, "teh_pos_bill": 8688555, "teh_int": 206924253, "teh_int_bal": 4899090, "teh_int_bill": 25888189, "oth_mob": 35651960, "oth_pos": 3268954550, "oth_int": 18628783, "teh_tot": 1067897342, "oth_tot": 3597445882, "grand": 4665343224}, {"m": "مهر", "teh_mob": 51043251, "teh_pos": 759166727, "teh_pos_bal": 24950482, "teh_pos_bill": 8367794, "teh_int": 214578359, "teh_int_bal": 5106348, "teh_int_bill": 24242580, "oth_mob": 32727311, "oth_pos": 3181957535, "oth_int": 20179258, "teh_tot": 1087480201, "oth_tot": 3509855648, "grand": 4597335849}, {"m": "آبان", "teh_mob": 49320214, "teh_pos": 743572601, "teh_pos_bal": 23484539, "teh_pos_bill": 7881757, "teh_int": 213977835, "teh_int_bal": 4648178, "teh_int_bill": 21757328, "oth_mob": 30954099, "oth_pos": 3095016164, "oth_int": 21130781, "teh_tot": 1064645897, "oth_tot": 3382675779, "grand": 4447321676}, {"m": "آذر", "teh_mob": 55418551, "teh_pos": 712026096, "teh_pos_bal": 23715728, "teh_pos_bill": 8469016, "teh_int": 224232906, "teh_int_bal": 4800210, "teh_int_bill": 21428457, "oth_mob": 30709027, "oth_pos": 3007744683, "oth_int": 21433862, "teh_tot": 1050098757, "oth_tot": 3271012042, "grand": 4321110799}, {"m": "دی", "teh_mob": 51178769, "teh_pos": 661543935, "teh_pos_bal": 24646025, "teh_pos_bill": 8431626, "teh_int": 198472449, "teh_int_bal": 5215248, "teh_int_bill": 20678721, "oth_mob": 28612697, "oth_pos": 2840264168, "oth_int": 16681660, "teh_tot": 970189489, "oth_tot": 3104797047, "grand": 4074986536}, {"m": "بهمن", "teh_mob": 53696597, "teh_pos": 707098381, "teh_pos_bal": 25721365, "teh_pos_bill": 8683195, "teh_int": 218857270, "teh_int_bal": 5045062, "teh_int_bill": 22035088, "oth_mob": 30166278, "oth_pos": 2986623880, "oth_int": 18089443, "teh_tot": 1041157630, "oth_tot": 3257364291, "grand": 4298521921}, {"m": "اسفند", "teh_mob": 50159256, "teh_pos": 569478194, "teh_pos_bal": 22947293, "teh_pos_bill": 7608516, "teh_int": 168408739, "teh_int_bal": 5878447, "teh_int_bill": 20023848, "oth_mob": 28533855, "oth_pos": 3058493741, "oth_int": 11985946, "teh_tot": 844524444, "oth_tot": 3329423168, "grand": 4173947612}], "amt": [{"m": "فروردین", "teh_mob": 0, "teh_mob_bill": 14431039.497321002, "teh_pos": 2385097986.234884, "teh_pos_bill": 16582091.203571998, "teh_int": 2626576211.0352755, "teh_int_bill": 45018186.64323, "oth_mob": 0, "oth_mob_bill": 7679802.371362999, "oth_pos": 9038173353.378918, "oth_pos_bill": 54213212.160621986, "oth_int": 308907144.9926821, "oth_int_bill": 4509224.697655}, {"m": "اردیبهشت", "teh_mob": 0, "teh_mob_bill": 14441137.270659998, "teh_pos": 3268360197.0750494, "teh_pos_bill": 41622271.48876601, "teh_int": 3556404964.1122637, "teh_int_bill": 60794199.75362498, "oth_mob": 0, "oth_mob_bill": 7781528.087159, "oth_pos": 9916862711.903534, "oth_pos_bill": 87442093.17347, "oth_int": 363719729.4949351, "oth_int_bill": 7941696.649434}, {"m": "خرداد", "teh_mob": 0, "teh_mob_bill": 13426259.640731, "teh_pos": 2883171008.3523645, "teh_pos_bill": 28897092.961469, "teh_int": 2721442267.671188, "teh_int_bill": 34591682.263639, "oth_mob": 0, "oth_mob_bill": 8696183.150802, "oth_pos": 10336917229.351242, "oth_pos_bill": 75341926.318228, "oth_int": 288992155.222877, "oth_int_bill": 25371922.241341002}, {"m": "تیر", "teh_mob": 0, "teh_mob_bill": 12742657.892643, "teh_pos": 2922689127.704104, "teh_pos_bill": 42236478.148017995, "teh_int": 3223683789.5567575, "teh_int_bill": 41041923.360672, "oth_mob": 0, "oth_mob_bill": 8296108.629632, "oth_pos": 10399507881.900515, "oth_pos_bill": 82670189.24950701, "oth_int": 281799515.438031, "oth_int_bill": 24192131.149144}, {"m": "مرداد", "teh_mob": 0, "teh_mob_bill": 13882673.662732998, "teh_pos": 3451855618.8672476, "teh_pos_bill": 45937818.979789995, "teh_int": 4013007540.164683, "teh_int_bill": 50820994.814895, "oth_mob": 0, "oth_mob_bill": 9496954.812059999, "oth_pos": 10777073516.685507, "oth_pos_bill": 93148595.467732, "oth_int": 378575096.1982069, "oth_int_bill": 28844029.908417992}, {"m": "شهریور", "teh_mob": 0, "teh_mob_bill": 13846276.571332002, "teh_pos": 3744390917.9204206, "teh_pos_bill": 52937659.825388, "teh_int": 4455692075.072884, "teh_int_bill": 58788675.086447, "oth_mob": 0, "oth_mob_bill": 9730692.851276, "oth_pos": 12558629353.56419, "oth_pos_bill": 107392678.27009, "oth_int": 486281386.3881731, "oth_int_bill": 30048029.766875997}, {"m": "مهر", "teh_mob": 0, "teh_mob_bill": 13519975.483275997, "teh_pos": 3924697638.1343737, "teh_pos_bill": 60489989.551345006, "teh_int": 4887450057.019481, "teh_int_bill": 57306984.590523995, "oth_mob": 0, "oth_mob_bill": 9278269.474103, "oth_pos": 12769728130.816578, "oth_pos_bill": 118207099.40403502, "oth_int": 605316517.239401, "oth_int_bill": 31658813.465091005}, {"m": "آبان", "teh_mob": 0, "teh_mob_bill": 13285909.548600003, "teh_pos": 3893758531.5361867, "teh_pos_bill": 52903549.26832099, "teh_int": 4936979558.16723, "teh_int_bill": 44646712.76057, "oth_mob": 0, "oth_mob_bill": 8899229.866342999, "oth_pos": 12637688584.607899, "oth_pos_bill": 118011100.58698899, "oth_int": 526028867.42848605, "oth_int_bill": 22140310.259557005}, {"m": "آذر", "teh_mob": 0, "teh_mob_bill": 16112093.002419, "teh_pos": 4100164151.277083, "teh_pos_bill": 57064094.837893, "teh_int": 5628124742.620918, "teh_int_bill": 36941284.911360994, "oth_mob": 0, "oth_mob_bill": 9601449.102725, "oth_pos": 13498855020.55671, "oth_pos_bill": 111717454.779175, "oth_int": 691209129.219306, "oth_int_bill": 9288635.719243}, {"m": "دی", "teh_mob": 0, "teh_mob_bill": 16364922.190669999, "teh_pos": 3792913626.381296, "teh_pos_bill": 50708119.65279, "teh_int": 5290704946.739539, "teh_int_bill": 33431555.91438, "oth_mob": 0, "oth_mob_bill": 9868645.777759999, "oth_pos": 13208036491.461113, "oth_pos_bill": 102824894.04332098, "oth_int": 644713531.806681, "oth_int_bill": 8239546.877427}, {"m": "بهمن", "teh_mob": 0, "teh_mob_bill": 17664520.885139998, "teh_pos": 4684855870.33644, "teh_pos_bill": 67718093.459546, "teh_int": 6130298014.983042, "teh_int_bill": 42798270.53362001, "oth_mob": 0, "oth_mob_bill": 10631477.412990998, "oth_pos": 15197052738.390608, "oth_pos_bill": 125083796.19702503, "oth_int": 815864839.1044009, "oth_int_bill": 11555071.354745999}, {"m": "اسفند", "teh_mob": 0, "teh_mob_bill": 18460937.894677002, "teh_pos": 3800127668.23972, "teh_pos_bill": 43878063.53477, "teh_int": 4047953382.151868, "teh_int_bill": 31020303.043794, "oth_mob": 0, "oth_mob_bill": 11099293.288309, "oth_pos": 17192437416.49811, "oth_pos_bill": 126769680.86207803, "oth_int": 427648918.31368697, "oth_int_bill": 9315059.715660002}], "tp": [{"m": "فروردین", "teh": 1328562, "oth": 7403326, "tot": 8731888}, {"m": "اردیبهشت", "teh": 1376391, "oth": 7555106, "tot": 8931497}, {"m": "خرداد", "teh": 1345821, "oth": 7499448, "tot": 8845269}, {"m": "تیر", "teh": 1340194, "oth": 7471008, "tot": 8811202}, {"m": "مرداد", "teh": 1340630, "oth": 7183353, "tot": 8523983}, {"m": "شهریور", "teh": 1340245, "oth": 7249438, "tot": 8589683}, {"m": "مهر", "teh": 1355206, "oth": 7359246, "tot": 8714452}, {"m": "آبان", "teh": 1347505, "oth": 7372148, "tot": 8719653}, {"m": "آذر", "teh": 1358215, "oth": 7459912, "tot": 8818127}, {"m": "دی", "teh": 1343673, "oth": 7423137, "tot": 8766810}, {"m": "بهمن", "teh": 1361608, "oth": 7542761, "tot": 8904369}, {"m": "اسفند", "teh": 1300366, "oth": 7461687, "tot": 8762053}], "tm": [{"m": "فروردین", "mob": 156, "int": 88493}, {"m": "اردیبهشت", "mob": 157, "int": 95300}, {"m": "خرداد", "mob": 148, "int": 91239}, {"m": "تیر", "mob": 134, "int": 98983}, {"m": "مرداد", "mob": 138, "int": 108871}, {"m": "شهریور", "mob": 147, "int": 122544}, {"m": "مهر", "mob": 134, "int": 115294}, {"m": "آبان", "mob": 135, "int": 108334}, {"m": "آذر", "mob": 146, "int": 119285}, {"m": "دی", "mob": 145, "int": 123299}, {"m": "بهمن", "mob": 162, "int": 122472}, {"m": "اسفند", "mob": 150, "int": 106020}], "ptx": {"تهران": {"pos": 8757846918, "mob": 643742533, "int": 2816016236, "tot": 12217605687}, "آذربایجان شرقی": {"pos": 2211435311, "mob": 0, "int": 13914015, "tot": 2225349326}, "آذربایجان غربی": {"pos": 1897780431, "mob": 0, "int": 5688285, "tot": 1903468716}, "اردبیل": {"pos": 846501945, "mob": 0, "int": 5581698, "tot": 852083643}, "اصفهان": {"pos": 2786081732, "mob": 0, "int": 23769638, "tot": 2809851370}, "البرز": {"pos": 1648556268, "mob": 5504, "int": 4899078, "tot": 1653460850}, "ایلام": {"pos": 322831055, "mob": 0, "int": 556928, "tot": 323387983}, "بوشهر": {"pos": 700463670, "mob": 0, "int": 2321364, "tot": 702785034}, "چهارمحال و بختیاری": {"pos": 460673170, "mob": 0, "int": 1155301, "tot": 461828471}, "خراسان جنوبی": {"pos": 351760915, "mob": 0, "int": 1329411, "tot": 353090326}, "خراسان رضوی": {"pos": 3925050054, "mob": 112976, "int": 33800551, "tot": 3958963581}, "خراسان شمالی": {"pos": 475837868, "mob": 0, "int": 1234898, "tot": 477072766}, "خوزستان": {"pos": 2890045253, "mob": 2033, "int": 6808816, "tot": 2896856102}, "زنجان": {"pos": 579199039, "mob": 24920833, "int": 300487779, "tot": 904607651}, "سمنان": {"pos": 391245108, "mob": 0, "int": 1840996, "tot": 393086104}, "سیستان و بلوچستان": {"pos": 1543912803, "mob": 0, "int": 1105680, "tot": 1545018483}, "فارس": {"pos": 3368170385, "mob": 0, "int": 26325194, "tot": 3394495579}, "قزوین": {"pos": 754803020, "mob": 245, "int": 5540624, "tot": 760343889}, "قم": {"pos": 793267841, "mob": 233379, "int": 18206781, "tot": 811708001}, "کردستان": {"pos": 922469141, "mob": 0, "int": 2199500, "tot": 924668641}, "کرمان": {"pos": 1680415186, "mob": 0, "int": 4579770, "tot": 1684994956}, "کرمانشاه": {"pos": 1045969392, "mob": 203, "int": 2216068, "tot": 1048185663}, "کهگیلویه و بویر احمد": {"pos": 433589232, "mob": 0, "int": 946428, "tot": 434535660}, "گلستان": {"pos": 1091253688, "mob": 0, "int": 6386143, "tot": 1097639831}, "گیلان": {"pos": 1764785451, "mob": 0, "int": 12772618, "tot": 1777558069}, "لرستان": {"pos": 919491513, "mob": 0, "int": 1153538, "tot": 920645051}, "مازندران": {"pos": 2180418112, "mob": 778, "int": 8716896, "tot": 2189135786}, "مرکزی": {"pos": 753091182, "mob": 0, "int": 2374271, "tot": 755465453}, "هرمزگان": {"pos": 1227291121, "mob": 361172698, "int": 24704008, "tot": 1613167827}, "همدان": {"pos": 971038344, "mob": 53, "int": 1952420, "tot": 972990817}, "یزد": {"pos": 667967767, "mob": 7, "int": 7161584, "tot": 675129358}}, "pamt": {"تهران": {"pos": 43413057664.97084, "mob": 178178403.54020202, "int": 52055518322.97189, "tot": 95646754391.48294}, "آذربایجان شرقی": {"pos": 8782589745.561375, "mob": 0, "int": 190759562.292243, "tot": 8973349307.853619}, "آذربایجان غربی": {"pos": 7265422292.719565, "mob": 0, "int": 93438344.79453498, "tot": 7358860637.5141}, "اردبیل": {"pos": 2930955271.343076, "mob": 0, "int": 31059493.492776997, "tot": 2962014764.835853}, "اصفهان": {"pos": 11494947820.21339, "mob": 0, "int": 672913610.4828819, "tot": 12167861430.696272}, "البرز": {"pos": 6346151112.379766, "mob": 1472.2102259999997, "int": 711107284.981844, "tot": 7057259869.571836}, "ایلام": {"pos": 1031304463.3561549, "mob": 0, "int": 3538030.0448620003, "tot": 1034842493.401017}, "بوشهر": {"pos": 2782780630.694192, "mob": 0, "int": 81865379.901539, "tot": 2864646010.595731}, "چهارمحال و بختیاری": {"pos": 1664713600.472468, "mob": 0, "int": 4534625.076268999, "tot": 1669248225.5487368}, "خراسان جنوبی": {"pos": 1161635254.091562, "mob": 0, "int": 7470638.037574, "tot": 1169105892.129136}, "خراسان رضوی": {"pos": 14334276662.8333, "mob": 29666.482394, "int": 514960122.3105309, "tot": 14849266451.626225}, "خراسان شمالی": {"pos": 1366070464.524447, "mob": 0, "int": 4268279.344069, "tot": 1370338743.868516}, "خوزستان": {"pos": 10581839748.202888, "mob": 592.014421, "int": 133624967.530756, "tot": 10715465307.748066}, "زنجان": {"pos": 1943165470.048914, "mob": 5151390.619802, "int": 317492090.4385839, "tot": 2265808951.1073}, "سمنان": {"pos": 1327469497.336152, "mob": 0, "int": 37022559.75943899, "tot": 1364492057.095591}, "سیستان و بلوچستان": {"pos": 4703334387.914337, "mob": 0, "int": 10626139.468204, "tot": 4713960527.382541}, "فارس": {"pos": 13038860138.206549, "mob": 0, "int": 419208172.03557, "tot": 13458068310.242119}, "قزوین": {"pos": 2502607970.7798424, "mob": 87.208, "int": 132541213.59401299, "tot": 2635149271.5818553}, "قم": {"pos": 2938982533.396652, "mob": 77253.345423, "int": 148861284.90703002, "tot": 3087921071.649105}, "کردستان": {"pos": 3087471193.464716, "mob": 0, "int": 17332860.789421998, "tot": 3104804054.254138}, "کرمان": {"pos": 6357309009.751136, "mob": 0, "int": 386375285.11370397, "tot": 6743684294.86484}, "کرمانشاه": {"pos": 3682451218.96531, "mob": 26.340008, "int": 17481500.317946, "tot": 3699932745.6232643}, "کهگیلویه و بویر احمد": {"pos": 1210082531.7272239, "mob": 0, "int": 12093677.773541002, "tot": 1222176209.5007648}, "گلستان": {"pos": 3926457957.9780035, "mob": 0, "int": 50554927.92840501, "tot": 3977012885.9064083}, "گیلان": {"pos": 6899608443.985785, "mob": 0, "int": 216196713.019881, "tot": 7115805157.005666}, "لرستان": {"pos": 2946442699.139001, "mob": 0, "int": 12101362.225678999, "tot": 2958544061.36468}, "مازندران": {"pos": 10170817537.274002, "mob": 73.418962, "int": 1054578463.5732591, "tot": 11225396074.266224}, "مرکزی": {"pos": 2629471949.043703, "mob": 0, "int": 89371922.523627, "tot": 2718843871.56733}, "هرمزگان": {"pos": 5333192469.5673895, "mob": 105799001.807787, "int": 284647106.62224007, "tot": 5723638577.9974165}, "همدان": {"pos": 3312689374.128111, "mob": 59.9875, "int": 14240147.746763, "tot": 3326929581.862374}, "یزد": {"pos": 2980683700.52818, "mob": 11.39, "int": 361895536.524271, "tot": 3342579248.442451}}, "pterm": {"تهران": 1300366, "آذربایجان شرقی": 449079, "آذربایجان غربی": 412047, "اردبیل": 157578, "اصفهان": 517509, "البرز": 263535, "ایلام": 59698, "بوشهر": 141838, "چهارمحال و بختیاری": 107452, "خراسان جنوبی": 89279, "خراسان رضوی": 690201, "خراسان شمالی": 100859, "خوزستان": 480625, "زنجان": 116420, "سمنان": 78733, "سیستان و بلوچستان": 215299, "فارس": 594224, "قزوین": 133047, "قم": 117057, "کردستان": 190160, "کرمان": 327673, "کرمانشاه": 191378, "کهگیلویه و بویر احمد": 81329, "گلستان": 227574, "گیلان": 372554, "لرستان": 164520, "مازندران": 497521, "مرکزی": 151981, "هرمزگان": 197425, "همدان": 187649, "یزد": 147443}}
+;
+
+// ─ CONVERT ─
+function toH(v){return v/1e7;}
+// میانگین هر تراکنش به هزار تومان: amount_million_rial/count*100000/1000 = amount*100/count
+// or: hemH * 1e9 / count
+function avg1000(hemH,cnt){return hemH*1e9/cnt;}
+
+// ─ PERSIAN DIGITS ─
+function fa(s){return String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);}
+
+// ─ SERIES ─
+const M=RAW.tx.map(r=>r.m);
+const txG=RAW.tx.map(r=>r.grand);
+const txT=RAW.tx.map(r=>r.teh_tot);
+const txO=RAW.tx.map(r=>r.oth_tot);
+const hemT=RAW.amt.map(r=>toH(r.teh_mob_bill+r.teh_pos+r.teh_pos_bill+r.teh_int+r.teh_int_bill));
+const hemO=RAW.amt.map(r=>toH(r.oth_mob_bill+r.oth_pos+r.oth_pos_bill+r.oth_int+r.oth_int_bill));
+const hemG=hemT.map((v,i)=>+(v+hemO[i]).toFixed(2));
+// tshare computed via tshareData (hardcoded from actual Excel values)
+
+// Channel monthly
+const posCnt=RAW.tx.map(r=>r.teh_pos+r.oth_pos);
+const mobCnt=RAW.tx.map(r=>r.teh_mob+r.oth_mob);
+const intCnt=RAW.tx.map(r=>r.teh_int+r.teh_int_bal+r.teh_int_bill+r.oth_int);
+const posHem=RAW.amt.map(r=>toH(r.teh_pos+r.teh_pos_bill+r.oth_pos+r.oth_pos_bill));
+const mobHem=RAW.amt.map(r=>toH(r.teh_mob_bill+r.oth_mob_bill));
+const intHem=RAW.amt.map(r=>toH(r.teh_int+r.teh_int_bill+r.oth_int+r.oth_int_bill));
+const posAvg=posHem.map((h,i)=>+avg1000(h,posCnt[i]).toFixed(1));
+const mobAvg=mobHem.map((h,i)=>+avg1000(h,mobCnt[i]).toFixed(1));
+const intAvg=intHem.map((h,i)=>+avg1000(h,intCnt[i]).toFixed(1));
+
+// ─ CHART SETUP ─
+Chart.defaults.font.family="'Vazirmatn','Tahoma',sans-serif";
+Chart.defaults.color='#445577';
+const GC='rgba(26,45,71,.7)';
+const AXX={grid:{color:GC},ticks:{font:{size:11}}};
+function AXC(d=1){return{grid:{color:GC},ticks:{font:{size:11},callback:v=>fa((v/1e9).toFixed(d))}};}
+function AXM(d=1){return{grid:{color:GC},ticks:{font:{size:11},callback:v=>fa((v/1e6).toFixed(d))}};}
+function AXH(d=0){return{grid:{color:GC},ticks:{font:{size:11},callback:v=>fa(v.toFixed(d))}};}
+function AXK(){return{position:'left',grid:{display:false},ticks:{font:{size:10},color:'#fb7185',callback:v=>fa(v.toFixed(0))}};}
+
+function mkTip(fn){return{rtl:true,bodyFont:{family:"'Vazirmatn','Tahoma',sans-serif",size:12},titleFont:{family:"'Vazirmatn','Tahoma',sans-serif",size:12},backgroundColor:'#0d1524',borderColor:'#1a2d47',borderWidth:1,padding:10,callbacks:{label:fn}};}
+const TC=mkTip(c=>' '+fa((c.raw/1e9).toFixed(3))+' میلیارد');
+const TM=mkTip(c=>' '+fa((c.raw/1e6).toFixed(1))+' میلیون');
+const TH=mkTip(c=>' '+fa(c.raw.toFixed(1))+' همت');
+const TMIX=mkTip(c=>c.dataset.yAxisID==='y2'?' '+fa(c.raw.toFixed(1))+' هزار تومان':' '+fa(c.raw.toFixed(c.raw<10?2:1))+' همت');
+
+// ─ BUILD ALL CHARTS ─
+function buildCharts(){
+
+  // OVERVIEW — linear trend
+  new Chart('c-linear',{type:'line',data:{labels:M,datasets:[
+    {data:txG,borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,.07)',borderWidth:2.5,fill:true,tension:.4,pointRadius:4,pointHoverRadius:6,label:'کل'},
+    {data:txT,borderColor:'#818cf8',borderWidth:2,fill:false,tension:.4,pointRadius:3,borderDash:[5,3],label:'تهران'},
+    {data:txO,borderColor:'#fb7185',borderWidth:2,fill:false,tension:.4,pointRadius:3,borderDash:[5,3],label:'سایر'}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TC},scales:{x:AXX,y:AXC()}}});
+
+  // OVERVIEW — log trend
+  new Chart('c-log',{type:'line',data:{labels:M,datasets:[
+    {data:txG,borderColor:'#3b82f6',borderWidth:2.5,fill:false,tension:.4,pointRadius:4,pointHoverRadius:6,label:'کل'},
+    {data:txT,borderColor:'#818cf8',borderWidth:2,fill:false,tension:.4,pointRadius:3,borderDash:[5,3],label:'تهران'},
+    {data:txO,borderColor:'#fb7185',borderWidth:2,fill:false,tension:.4,pointRadius:3,borderDash:[5,3],label:'سایر'}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TC},
+    scales:{x:AXX,y:{type:'logarithmic',grid:{color:GC},ticks:{font:{size:10},callback:v=>{const b=v/1e9;return [0.5,0.8,1,1.5,2,3,4,5].some(x=>Math.abs(b-x)<0.05)?fa(b.toFixed(1)):null;}}}}}});
+
+  // OVERVIEW — amounts stacked
+  new Chart('c-amt-ov',{type:'bar',data:{labels:M,datasets:[
+    {data:hemT,backgroundColor:'rgba(129,140,248,.75)',borderRadius:3,stack:'s',label:'تهران'},
+    {data:hemO,backgroundColor:'rgba(251,113,133,.6)',borderRadius:3,stack:'s',label:'سایر'}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TH},scales:{x:{...AXX,stacked:true},y:{...AXH(),stacked:true}}}});
+
+  // ─ POS CHARTS ─
+  new Chart('c-pos-cnt',{type:'line',data:{labels:M,datasets:[
+    {data:posCnt,borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,.1)',borderWidth:2.5,fill:true,tension:.4,pointRadius:3,pointHoverRadius:5,label:'POS'}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TC},scales:{x:AXX,y:AXC()}}});
+
+  new Chart('c-pos-amt',{type:'bar',data:{labels:M,datasets:[
+    {data:posHem,backgroundColor:'rgba(59,130,246,.7)',borderRadius:3,yAxisID:'y',label:'مبلغ'},
+    {data:posAvg,type:'line',borderColor:'#fb7185',backgroundColor:'transparent',borderWidth:2,pointRadius:3,pointHoverRadius:5,fill:false,tension:.4,yAxisID:'y2',label:'میانگین'}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TMIX},
+    scales:{x:AXX,y:AXH(),y2:AXK()}}});
+
+  // ─ MOBILE CHARTS ─
+  new Chart('c-mob-cnt',{type:'line',data:{labels:M,datasets:[
+    {data:mobCnt,borderColor:'#34d399',backgroundColor:'rgba(52,211,153,.1)',borderWidth:2.5,fill:true,tension:.4,pointRadius:3,pointHoverRadius:5,label:'موبایل'}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TM},scales:{x:AXX,y:AXM()}}});
+
+  new Chart('c-mob-amt',{type:'bar',data:{labels:M,datasets:[
+    {data:mobHem,backgroundColor:'rgba(52,211,153,.7)',borderRadius:3,yAxisID:'y',label:'مبلغ'},
+    {data:mobAvg,type:'line',borderColor:'#fb7185',backgroundColor:'transparent',borderWidth:2,pointRadius:3,pointHoverRadius:5,fill:false,tension:.4,yAxisID:'y2',label:'میانگین'}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TMIX},
+    scales:{x:AXX,y:{...AXH(2),ticks:{...AXH(2).ticks,callback:v=>fa(v.toFixed(2))}},y2:AXK()}}});
+
+  // ─ INTERNET CHARTS ─
+  new Chart('c-int-cnt',{type:'line',data:{labels:M,datasets:[
+    {data:intCnt,borderColor:'#fbbf24',backgroundColor:'rgba(251,191,36,.1)',borderWidth:2.5,fill:true,tension:.4,pointRadius:3,pointHoverRadius:5,label:'اینترنت'}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TM},scales:{x:AXX,y:AXM()}}});
+
+  new Chart('c-int-amt',{type:'bar',data:{labels:M,datasets:[
+    {data:intHem,backgroundColor:'rgba(251,191,36,.7)',borderRadius:3,yAxisID:'y',label:'مبلغ'},
+    {data:intAvg,type:'line',borderColor:'#fb7185',backgroundColor:'transparent',borderWidth:2,pointRadius:3,pointHoverRadius:5,fill:false,tension:.4,yAxisID:'y2',label:'میانگین'}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TMIX},
+    scales:{x:AXX,y:AXH(),y2:AXK()}}});
+
+  // ─ TEHRAN DONUTS ─
+  const tPC=RAW.tx.reduce((a,r)=>a+r.teh_pos,0);
+  const tMC=RAW.tx.reduce((a,r)=>a+r.teh_mob,0);
+  const tIC=RAW.tx.reduce((a,r)=>a+r.teh_int+r.teh_int_bal+r.teh_int_bill,0);
+  new Chart('c-teh-cnt',{type:'doughnut',data:{labels:['POS','اینترنت','موبایل'],datasets:[{data:[tPC,tIC,tMC],backgroundColor:['rgba(59,130,246,.85)','rgba(251,191,36,.8)','rgba(52,211,153,.75)'],borderWidth:0,hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fa((c.raw/1e9).toFixed(2))+' میلیارد'}}}}});
+
+  const tPA=RAW.amt.reduce((a,r)=>a+r.teh_pos+r.teh_pos_bill,0);
+  const tMA=RAW.amt.reduce((a,r)=>a+r.teh_mob_bill,0);
+  const tIA=RAW.amt.reduce((a,r)=>a+r.teh_int+r.teh_int_bill,0);
+  new Chart('c-teh-amt',{type:'doughnut',data:{labels:['POS','اینترنت','موبایل'],datasets:[{data:[toH(tPA),toH(tIA),toH(tMA)],backgroundColor:['rgba(59,130,246,.85)','rgba(251,191,36,.8)','rgba(52,211,153,.75)'],borderWidth:0,hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fa(c.raw.toFixed(1))+' همت'}}}}});
+
+  // ─ REGIONAL ─ (patched)
+  const tshareData=[35.08,40.07,34.61,36.64,40.16,38.69,39.79,40.18,40.72,39.66,40.38,30.89];
+  new Chart('c-rg1',{type:'bar',data:{labels:M,datasets:[
+    {data:txT,backgroundColor:'rgba(129,140,248,.8)',borderRadius:3,label:'تهران'},
+    {data:txO,backgroundColor:'rgba(251,113,133,.65)',borderRadius:3,label:'سایر'}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TC},scales:{x:AXX,y:AXC()}}});
+
+  new Chart('c-rg2',{type:'line',data:{labels:M,datasets:[{
+    data:tshareData,
+    borderColor:'#818cf8',backgroundColor:'rgba(129,140,248,.12)',
+    borderWidth:2.5,fill:true,tension:.4,
+    pointRadius:M.map((_,i)=>i===11?8:5),
+    pointBackgroundColor:M.map((_,i)=>i===11?'#fb7185':'#818cf8'),
+    pointBorderColor:M.map((_,i)=>i===11?'#fff':'#818cf8'),
+    pointBorderWidth:M.map((_,i)=>i===11?2:0),
+    label:'%'
+  }]},options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fa(c.raw.toFixed(2))+'٪'}}},
+    scales:{x:AXX,y:{grid:{color:GC},min:28,max:44,
+      ticks:{font:{size:11},callback:v=>fa(v.toFixed(0))+'٪'}
+    }}}});
+
+  // province channel charts (top 10 per channel, separate)
+  const anomColors={'تهران':'rgba(59,130,246,.9)','هرمزگان':'rgba(251,113,133,.9)','زنجان':'rgba(251,191,36,.9)'};
+  function pclr(nm,base){return anomColors[nm]||base;}
+  const t10pos=Object.entries(RAW.ptx).sort((a,b)=>b[1].pos-a[1].pos).slice(0,10);
+  const t10mob=Object.entries(RAW.ptx).sort((a,b)=>b[1].mob-a[1].mob).slice(0,10);
+  const t10int=Object.entries(RAW.ptx).sort((a,b)=>b[1].int-a[1].int).slice(0,10);
+  new Chart('c-prov-pos',{type:'bar',data:{labels:t10pos.map(e=>e[0]),datasets:[{data:t10pos.map(e=>e[1].pos),backgroundColor:t10pos.map(e=>pclr(e[0],'rgba(59,130,246,.75)')),borderRadius:4,label:'POS'}]},
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:TC},scales:{x:{grid:{color:GC},ticks:{font:{size:11},callback:v=>fa((v/1e9).toFixed(1))}},y:{grid:{color:GC},ticks:{font:{size:11}}}}}});
+  new Chart('c-prov-mob',{type:'bar',data:{labels:t10mob.map(e=>e[0]),datasets:[{data:t10mob.map(e=>e[1].mob),backgroundColor:t10mob.map(e=>pclr(e[0],'rgba(52,211,153,.75)')),borderRadius:4,label:'موبایل'}]},
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:mkTip(c=>' '+fa((c.raw/1e6).toFixed(1))+' میلیون')},scales:{x:{grid:{color:GC},ticks:{font:{size:11},callback:v=>fa((v/1e6).toFixed(0))}},y:{grid:{color:GC},ticks:{font:{size:11}}}}}});
+  new Chart('c-prov-int',{type:'bar',data:{labels:t10int.map(e=>e[0]),datasets:[{data:t10int.map(e=>e[1].int),backgroundColor:t10int.map(e=>pclr(e[0],'rgba(251,191,36,.75)')),borderRadius:4,label:'اینترنت'}]},
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:mkTip(c=>' '+fa((c.raw/1e6).toFixed(1))+' میلیون')},scales:{x:{grid:{color:GC},ticks:{font:{size:11},callback:v=>fa((v/1e6).toFixed(0))}},y:{grid:{color:GC},ticks:{font:{size:11}}}}}});
+
+  // province charts built above in c-rg2 section
+
+  // ─ TERMINALS ─
+  // ─ BANK MEHR CHARTS ─
+
+  // BM-1: سهم کانال‌ها از شبکه
+  new Chart('c-bm-cnt',{type:'doughnut',data:{
+    labels:['POS','USSD','اینترنت','موبایل'],
+    datasets:[{data:[10.90,7.03,0.95,0.11],
+      backgroundColor:['rgba(59,130,246,.85)','rgba(251,191,36,.8)','rgba(129,140,248,.8)','rgba(52,211,153,.75)'],
+      borderWidth:0,hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+c.raw+'٪'}}}}});
+
+  // BM-2: ترکیب داخلی
+  new Chart('c-bm-mix',{type:'doughnut',data:{
+    labels:['POS','USSD','اینترنت','موبایل'],
+    datasets:[{data:[98.07,1.29,0.62,0.01],
+      backgroundColor:['rgba(59,130,246,.85)','rgba(251,191,36,.8)','rgba(129,140,248,.8)','rgba(52,211,153,.75)'],
+      borderWidth:0,hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+c.raw+'٪'}}}}});
+
+  // BM-3: نقش صادرکننده vs پذیرنده (grouped bar)
+  new Chart('c-bm-role',{type:'bar',data:{
+    labels:['تعداد','مبلغ'],
+    datasets:[
+      {label:'پذیرنده',data:[10.04,6.90],backgroundColor:'rgba(59,130,246,.8)',borderRadius:4},
+      {label:'صادرکننده',data:[6.13,7.75],backgroundColor:'rgba(129,140,248,.75)',borderRadius:4}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'top',labels:{font:{family:"'Vazirmatn','Tahoma',sans-serif",size:11},color:'#94a3b8',boxWidth:10,padding:12}},
+        tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.raw+'٪'}}},
+      scales:{x:{grid:{color:GC},ticks:{font:{size:12}}},
+        y:{grid:{color:GC},min:0,max:13,ticks:{font:{size:11},callback:v=>v+'٪'}}}}});
+
+  // BM-4: ترکیب نوع کارت
+  new Chart('c-bm-card',{type:'doughnut',data:{
+    labels:['کارت برداشت','کارت هدیه/بن','کارت اعتباری'],
+    datasets:[{data:[93.23,5.39,1.39],
+      backgroundColor:['rgba(59,130,246,.85)','rgba(251,191,36,.8)','rgba(129,140,248,.75)'],
+      borderWidth:0,hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+c.raw+'٪'}}}}});
+
+  // BM-5: گردش مالی مقایسه‌ای — top 8 banks
+  new Chart('c-bm-turnover',{type:'bar',data:{
+    labels:['بانک ملت','بانک ملی','بانک صادرات','بانک کشاورزی','بانک مهر ایران','بانک رفاه','بانک سامان','بانک تجارت'],
+    datasets:[{
+      label:'گردش مالی (همت)',
+      data:[1156.4,854.6,590.4,493.5,493.3,455.2,416.8,401.6],
+      backgroundColor:['rgba(59,130,246,.5)','rgba(59,130,246,.5)','rgba(59,130,246,.5)','rgba(59,130,246,.5)',
+        'rgba(52,211,153,.9)','rgba(59,130,246,.5)','rgba(59,130,246,.5)','rgba(59,130,246,.5)'],
+      borderRadius:4
+    }]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' همت'}}},
+      scales:{x:{grid:{color:GC},ticks:{font:{size:10}}},
+        y:{grid:{color:GC},ticks:{font:{size:11},callback:v=>fa(v.toFixed(0))}}}}});
+
+  // c-tp1 and c-tp2 removed (not informative)
+  const pts=Object.entries(RAW.pterm).sort((a,b)=>b[1]-a[1]);
+  new Chart('c-tp3',{type:'bar',data:{labels:pts.map(e=>e[0]),datasets:[{
+    data:pts.map(e=>e[1]),
+    backgroundColor:pts.map((_,i)=>`hsla(${210+i*7},60%,56%,.75)`),
+    borderRadius:3,label:'پایانه'
+  }]},
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fa(Math.round(c.raw/1000))+'  هزار پایانه'}}},
+      scales:{
+        x:{grid:{color:GC},ticks:{font:{size:11},callback:v=>fa(Math.round(v/1000))}},
+        y:{grid:{color:GC},ticks:{font:{size:10}}}
+      }}});
+}
+
+// ─ SUMMARY TABLE ─
+function buildSummaryTable(){
+  const tb=document.getElementById('t-summary');
+  const mx=Math.max(...txG);
+  let h='<thead><tr><th>ماه</th><th>تعداد (میلیارد عدد)</th><th>مبلغ (همت)</th><th>سهم تهران</th></tr></thead><tbody>';
+  RAW.tx.forEach((r,i)=>{
+    const best=r.grand===mx;
+    const sh=((r.teh_tot/r.grand)*100).toFixed(1);
+    h+=`<tr><td class="${best?'bold':''}">${r.m}${best?' 🏆':''}</td>
+      <td class="ltr bold">${fa((r.grand/1e9).toFixed(3))}</td>
+      <td class="ltr">${fa(hemG[i].toFixed(1))}</td>
+      <td class="ltr"><span class="bl-pill">${fa(sh)}٪</span></td></tr>`;
+  });
+  const tTx=txG.reduce((a,v)=>a+v,0);
+  const tH=hemG.reduce((a,v)=>a+v,0);
+  h+=`<tr class="tot-row"><td>جمع سال</td><td class="ltr">${fa((tTx/1e9).toFixed(3))}</td><td class="ltr">${fa(tH.toFixed(1))}</td><td class="ltr">—</td></tr>`;
+  tb.innerHTML=h+'</tbody>';
+}
+
+// ─ DETAIL TABLES ─
+function buildDetailTables(){
+  // POS سالانه زیرانواع ماهانه
+  const tp=document.getElementById('t-det-pos');
+  let h='<thead><tr><th>ماه</th><th>خرید</th><th>مانده‌گیری</th><th>قبض / شارژ</th><th>جمع تهران</th></tr></thead><tbody>';
+  RAW.tx.forEach(r=>{
+    const tot=r.teh_pos+r.teh_pos_bal+r.teh_pos_bill;
+    h+=`<tr><td class="bold">${r.m}</td>
+      <td class="ltr">${fa((r.teh_pos/1e6).toFixed(1))} M</td>
+      <td class="ltr">${fa((r.teh_pos_bal/1e6).toFixed(1))} M</td>
+      <td class="ltr">${fa((r.teh_pos_bill/1e6).toFixed(1))} M</td>
+      <td class="ltr bold">${fa((tot/1e6).toFixed(1))} M</td></tr>`;
+  });
+  const aB=RAW.tx.reduce((a,r)=>a+r.teh_pos,0);
+  const aBal=RAW.tx.reduce((a,r)=>a+r.teh_pos_bal,0);
+  const aBil=RAW.tx.reduce((a,r)=>a+r.teh_pos_bill,0);
+  h+=`<tr class="tot-row"><td>جمع سال</td><td class="ltr">${fa((aB/1e9).toFixed(3))} B</td><td class="ltr">${fa((aBal/1e6).toFixed(0))} M</td><td class="ltr">${fa((aBil/1e6).toFixed(0))} M</td><td class="ltr">${fa(((aB+aBal+aBil)/1e9).toFixed(3))} B</td></tr>`;
+  tp.innerHTML=h+'</tbody>';
+
+  // موبایل
+  const tm=document.getElementById('t-det-mob');
+  let hm='<thead><tr><th>ماه</th><th>شارژ / قبض — تهران</th><th>شارژ / قبض — سایر</th><th>جمع کل</th></tr></thead><tbody>';
+  RAW.tx.forEach(r=>{
+    hm+=`<tr><td class="bold">${r.m}</td>
+      <td class="ltr">${fa((r.teh_mob/1e6).toFixed(1))} M</td>
+      <td class="ltr">${fa((r.oth_mob/1e6).toFixed(1))} M</td>
+      <td class="ltr bold">${fa(((r.teh_mob+r.oth_mob)/1e6).toFixed(1))} M</td></tr>`;
+  });
+  const mT=RAW.tx.reduce((a,r)=>a+r.teh_mob,0);
+  const mO=RAW.tx.reduce((a,r)=>a+r.oth_mob,0);
+  hm+=`<tr class="tot-row"><td>جمع سال</td><td class="ltr">${fa((mT/1e6).toFixed(0))} M</td><td class="ltr">${fa((mO/1e6).toFixed(0))} M</td><td class="ltr">${fa(((mT+mO)/1e9).toFixed(3))} B</td></tr>`;
+  tm.innerHTML=hm+'</tbody>';
+
+  // اینترنت
+  const ti=document.getElementById('t-det-int');
+  let hi='<thead><tr><th>ماه</th><th>خرید</th><th>مانده‌گیری</th><th>قبض / شارژ</th><th>جمع تهران</th></tr></thead><tbody>';
+  RAW.tx.forEach(r=>{
+    const tot=r.teh_int+r.teh_int_bal+r.teh_int_bill;
+    hi+=`<tr><td class="bold">${r.m}</td>
+      <td class="ltr">${fa((r.teh_int/1e6).toFixed(1))} M</td>
+      <td class="ltr">${fa((r.teh_int_bal/1e6).toFixed(1))} M</td>
+      <td class="ltr">${fa((r.teh_int_bill/1e6).toFixed(1))} M</td>
+      <td class="ltr bold">${fa((tot/1e6).toFixed(1))} M</td></tr>`;
+  });
+  const iB=RAW.tx.reduce((a,r)=>a+r.teh_int,0);
+  const iBal=RAW.tx.reduce((a,r)=>a+r.teh_int_bal,0);
+  const iBil=RAW.tx.reduce((a,r)=>a+r.teh_int_bill,0);
+  hi+=`<tr class="tot-row"><td>جمع سال</td><td class="ltr">${fa((iB/1e9).toFixed(3))} B</td><td class="ltr">${fa((iBal/1e6).toFixed(0))} M</td><td class="ltr">${fa((iBil/1e6).toFixed(0))} M</td><td class="ltr">${fa(((iB+iBal+iBil)/1e9).toFixed(3))} B</td></tr>`;
+  ti.innerHTML=hi+'</tbody>';
+}
+
+// ─ PROVINCE BAR LISTS ─
+function buildBars(){
+  const clrBase=['#3b82f6','#818cf8','#34d399','#fbbf24','#fb7185','#22d3ee','#a78bfa','#fb923c'];
+  const ANOMALY={'تهران':{color:'#3b82f6',icon:'🔵',msg:'حجم ۵× میانگین | اینترنت>POS در مبالغ'},'هرمزگان':{color:'#fb7185',icon:'🔴',msg:'موبایل ۲۲٪ — ناهنجار'},'زنجان':{color:'#fbbf24',icon:'🟡',msg:'اینترنت ۳۳٪ — ناهنجار'}};
+
+  // TX bars — فارسی، میلیارد، ۱۰ استان برتر هایلایت
+  const el1=document.getElementById('prov-tx');
+  el1.innerHTML='';
+  const sT=Object.entries(RAW.ptx).sort((a,b)=>b[1].tot-a[1].tot);
+  const mT=sT[0][1].tot;
+  sT.forEach(([nm,v],i)=>{
+    const isTop=i<10; const isAnom=ANOMALY[nm];
+    const p=(v.tot/mT*100).toFixed(1);
+    const numB=v.tot/1e9;
+    const val=numB>=1?fa(numB.toFixed(2)):fa((v.tot/1e6).toFixed(0));
+    const barClr=isAnom?isAnom.color:(isTop?clrBase[i%clrBase.length]:'rgba(30,45,69,.8)');
+    let sep='';
+    if(i===10) sep='<div style="border-top:1px dashed var(--bd2);margin:5px 0 7px;font-size:10px;color:var(--t3);text-align:center;padding-top:4px">— سایر استان‌ها —</div>';
+    el1.innerHTML+=sep+`<div class="br" style="${isTop?'':'opacity:.55'}">
+      <div class="br-n" title="${isAnom?isAnom.msg:''}" style="${isAnom?'color:'+isAnom.color+';font-weight:700':''}">${isAnom?isAnom.icon+'\u200c':(!isTop?'':'')+''}${nm}</div>
+      <div class="br-bg"><div class="br-f" style="width:${p}%;background:${barClr}"></div></div>
+      <div class="br-v" style="direction:ltr">${val}</div>
+    </div>`;
+  });
+
+  // AMT bars — همت فارسی، بدون H
+  const el2=document.getElementById('prov-amt');
+  el2.innerHTML='';
+  const sA=Object.entries(RAW.pamt).sort((a,b)=>b[1].tot-a[1].tot);
+  const mA=sA[0][1].tot;
+  sA.forEach(([nm,v],i)=>{
+    const isTop=i<10; const isAnom=ANOMALY[nm];
+    const p=(v.tot/mA*100).toFixed(1);
+    const hv=toH(v.tot);
+    const val=hv>=100?fa(hv.toFixed(0)):fa(hv.toFixed(1));
+    const barClr=isAnom?isAnom.color:(isTop?clrBase[i%clrBase.length]:'rgba(30,45,69,.8)');
+    let sep='';
+    if(i===10) sep='<div style="border-top:1px dashed var(--bd2);margin:5px 0 7px;font-size:10px;color:var(--t3);text-align:center;padding-top:4px">— سایر استان‌ها —</div>';
+    el2.innerHTML+=sep+`<div class="br" style="${isTop?'':'opacity:.55'}">
+      <div class="br-n" title="${isAnom?isAnom.msg:''}" style="${isAnom?'color:'+isAnom.color+';font-weight:700':''}">${isAnom?isAnom.icon+'\u200c':''}${nm}</div>
+      <div class="br-bg"><div class="br-f" style="width:${p}%;background:${barClr}"></div></div>
+      <div class="br-v" style="direction:ltr">${val}</div>
+    </div>`;
+  });
+}
+
+// buildTermTables removed — replaced by buildTerminalRanking
+
+// ─ PROVINCE CHART FILTER ─
+function selProv(ch,btn){
+  ['pos','mob','int'].forEach(c=>{document.getElementById('prov-chart-'+c).style.display=c===ch?'block':'none';});
+  document.querySelectorAll('.cbtn').forEach(b=>b.className='cbtn');
+  const m={pos:'sel-bl',mob:'sel-em',int:'sel-am'};
+  btn.className='cbtn '+m[ch];
+}
+
+// ─ CHANNEL FILTER ─
+function selChan(ch,btn){
+  ['pos','mob','int'].forEach(c=>document.getElementById('det-'+c).style.display=c===ch?'block':'none');
+  document.querySelectorAll('.cbtn').forEach(b=>{b.className='cbtn';});
+  const m={pos:'sel-bl',mob:'sel-em',int:'sel-am'};
+  btn.className='cbtn '+m[ch];
+}
+
+// ─ TERMINAL CHANNEL FILTER ─
+function selTermChan(ch,btn){
+  document.querySelectorAll('.cbtn').forEach(b=>b.className='cbtn');
+  const m={pos:'sel-bl',int:'sel-am',mob:'sel-em'};
+  btn.className='cbtn '+(m[ch]||'sel-bl');
+  buildTerminalRanking(ch);
+}
+
+// ─ TERMINAL RANKING TABLE ─
+function buildTerminalRanking(chan='pos'){
+  const tb = document.getElementById('t-term-rank');
+
+  // Build province list with pterm (اسفند POS terminals)
+  const provs = Object.entries(RAW.ptx).map(([nm,v])=>({
+    nm,
+    pos: v.pos,
+    mob: v.mob,
+    int: v.int,
+    pterm: RAW.pterm[nm] || 0
+  }));
+
+  // Sort by selected channel
+  const sortKey = chan==='mob' ? 'mob' : chan==='int' ? 'int' : 'pos';
+  provs.sort((a,b) => b[sortKey] - a[sortKey]);
+
+  const ANOM = {'تهران':'#3b82f6','هرمزگان':'#fb7185','زنجان':'#fbbf24'};
+
+  // Header — columns depend on channel
+  let h = '<thead><tr><th>رتبه</th><th>استان</th>';
+  if(chan==='pos') h += '<th>POS (میلیون)</th><th>پایانه فعال (اسفند)</th>';
+  if(chan==='mob') h += '<th>موبایل (میلیون)</th>';
+  if(chan==='int') h += '<th>اینترنت (میلیون)</th>';
+  h += '</tr></thead><tbody>';
+
+  provs.forEach((p, i) => {
+    const ac    = ANOM[p.nm];
+    const style = ac ? `color:${ac};font-weight:700` : '';
+    const icon  = ac ? (p.nm==='تهران'?'🔵':p.nm==='هرمزگان'?'🔴':'🟡')+' ' : '';
+    const val   = chan==='mob' ? p.mob : chan==='int' ? p.int : p.pos;
+
+    // Skip zero-value rows for mob/int (most provinces have 0 mobile)
+    if((chan==='mob'||chan==='int') && val===0) return;
+
+    h += `<tr>
+      <td class="ltr" style="color:var(--t3);font-size:11px">${fa(i+1)}</td>
+      <td style="${style}">${icon}${p.nm}</td>`;
+
+    if(chan==='pos'){
+      h += `<td class="ltr">${fa((p.pos/1e6).toFixed(1))}</td>`;
+      h += `<td class="ltr">${fa(p.pterm.toLocaleString())}</td>`;
+    }
+    if(chan==='mob') h += `<td class="ltr">${fa((p.mob/1e6).toFixed(1))}</td>`;
+    if(chan==='int') h += `<td class="ltr">${fa((p.int/1e6).toFixed(1))}</td>`;
+
+    h += '</tr>';
+  });
+
+  tb.innerHTML = h + '</tbody>';
+}
+
+
+// ─ TAB SWITCH ─
+function go(id,btn){
+  document.querySelectorAll('.panel').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ─ INIT ─
+document.addEventListener('DOMContentLoaded',()=>{
+  buildCharts();
+  buildSummaryTable();
+  buildDetailTables();
+  buildBars();
+  buildTerminalRanking('pos');
+});
+</script>
+</body>
+</html>
